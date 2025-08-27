@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Maze Runner</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="title">
+      <div class="dot"></div>
+      <h1>Maze Runner</h1>
+    </header>
+    <section class="panel">
+      <aside class="card controls">
+        <div class="row">
+          <label for="size">Size</label>
+          <select id="size">
+            <option value="15x21">Easy</option>
+            <option value="21x31" selected>Medium</option>
+            <option value="31x41">Hard</option>
+          </select>
+        </div>
+        <div class="row">
+          <button id="newMaze" class="btn">New Maze</button>
+          <button id="solve" class="btn alt">Auto-Solve</button>
+          <button id="reset" class="btn ghost">Reset Player</button>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <strong>Moves:</strong> <span id="moves">0</span>
+          </div>
+          <div class="stat">
+            <strong>Time:</strong> <span id="time">00:00</span>
+          </div>
+          <div class="stat">
+            <strong>Status:</strong> <span id="status">Ready</span>
+          </div>
+          <div class="hint">
+            Use Arrow Keys / WASD (or the pad) to move.
+          </div>
+        </div>
+      </aside>
+      <main class="card play">
+        <canvas
+          id="maze"
+          width="900"
+          height="600"
+          aria-label="Maze canvas"
+        ></canvas>
+        <div class="touch-pad" aria-hidden="true">
+          <button data-dir="up">▲</button>
+          <div class="row-mid">
+            <button data-dir="left">◀</button>
+            <button data-dir="down">▼</button>
+            <button data-dir="right">▶</button>
+          </div>
+        </div>
+      </main>
+    </section>
+    <footer class="foot">
+      <span>Made with vanilla HTML/CSS/JS • DFS maze generation</span>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
